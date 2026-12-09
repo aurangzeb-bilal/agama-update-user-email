@@ -19,11 +19,11 @@
 				"agamaData": {
 					"isTopLevelFlow": true,
 					"basepath": "",
-					"configParams": "{}",
+					"configParams": {},
 					"nodeIcon": "material-symbols:line-start-square",
 					"timeout": "900",
 					"inputs": "",
-					"configs": "",
+					"configs": "conf",
 					"displayName": "Generated Node",
 					"hasComment": false,
 					"comment": "",
@@ -34,7 +34,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "assignmentNode-701c312e-6ebc-4fca-8cc5-d0e3b3ee1e4a",
@@ -677,7 +678,8 @@
 					"arguments": [
 						"inum",
 						"password",
-						"newEmail"
+						"newEmail",
+						"conf"
 					],
 					"nodeIcon": "material-symbols:code",
 					"nodeColor": "",
@@ -693,7 +695,7 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": false
+			"selected": true
 		},
 		{
 			"id": "assignmentNode-43b21342-a56f-41be-ad3b-3b2f0a3d2994",
@@ -823,7 +825,7 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": true
+			"selected": false
 		},
 		{
 			"id": "whenNode-a1c474d7-737f-4236-af97-fc9821e15e66",
@@ -1014,7 +1016,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "whenNode-116f4293-8af0-40f3-96e7-00e9e5d26536",
@@ -3444,8 +3447,8 @@
 		}
 	],
 	"viewport": {
-		"x": -1830.4267443000058,
-		"y": 76.95542078984874,
-		"zoom": 0.5709251247377649
+		"x": -2963.0347376602726,
+		"y": -141.92249541968647,
+		"zoom": 0.9383143458273371
 	}
 }

@@ -1,6 +1,7 @@
 Flow org.gluu.agama.update.email
      Basepath ""
      Timeout 900 seconds
+     Configs conf
 uiFeedback = {}
 uiFeedback.errorMessage = ""
 //  Update service
@@ -29,7 +30,7 @@ Repeat 2 times max
                userInput = RRF "updateUserEmail.ftlh" pageData
                password = userInput.password
                newEmail = userInput.mail
-               check = Call emailUpdateService verifyChangeRequest inum password newEmail
+               check = Call emailUpdateService verifyChangeRequest inum password newEmail conf
                password = ""
                userInput = {}
                When check.ok is false
@@ -37,16 +38,16 @@ Repeat 2 times max
                     pageData.errorMessage = check.errorMessage
                     When check.fatal is true
                          Log "@warn Email update stopped for user %" inum
-                         it_xoimj = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
-                         Finish it_xoimj
+                         it_hdlnw = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+                         Finish it_hdlnw
                Otherwise
                     email = check.email
                     //  Send OTP to the new email
                     otp = Call emailUpdateService issueEmailOtp inum email lang
                     When otp.sent is false
                          Log "@warn Verification code could not be sent for user %" inum
-                         it_posqw = {success:false, error: "VerificationCodeNotSent"}
-                         Finish it_posqw
+                         it_uccsy = {success:false, error: "VerificationCodeNotSent"}
+                         Finish it_uccsy
                     otpCode = otp.code
                     uiFeedback.email = email
                     uiFeedback.matches = true
@@ -75,21 +76,21 @@ Repeat 2 times max
                                         sentNew = Call emailUpdateService sendEmailUpdateSuccess email lang
                                         sentOld = Call emailUpdateService notifyOldAddress oldEmail lang
                                         acknowledgementInput = RRF "acknowledgementEmail.ftlh" 
-                                        it_actbl = {success:true, data: { userId: userName, email: email}}
-                                        Finish it_actbl
+                                        it_ftdcv = {success:true, data: { userId: userName, email: email}}
+                                        Finish it_ftdcv
                                    Otherwise
                                         Log "@error Email update could not be saved for user %" inum
-                                        it_qfhna = {success:false, error: "UserUpdateFailed"}
-                                        Finish it_qfhna
+                                        it_pgyfx = {success:false, error: "UserUpdateFailed"}
+                                        Finish it_pgyfx
                               Otherwise
                                    Log "@info Wrong code entered by user %" inum
                                    uiFeedback.errorMessage = "OTP doesn't match"
                     Log "@warn Code attempts used up for user %" inum
-                    it_hxgwi = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
-                    Finish it_hxgwi
+                    it_pnurv = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+                    Finish it_pnurv
           Log "@warn Password or email attempts used up for user %" inum
-          it_opifd = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
-          Finish it_opifd
+          it_cujgc = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+          Finish it_cujgc
 Log "@warn Email update ended without a valid access token"
-it_kbdid = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
-Finish it_kbdid
+it_rbprn = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+Finish it_rbprn
