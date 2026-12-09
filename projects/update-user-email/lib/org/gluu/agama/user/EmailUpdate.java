@@ -3,24 +3,25 @@ package org.gluu.agama.user;
 import java.util.Map;
 import org.gluu.agama.update.JansEmailUpdate;
 
-
-
 public abstract class EmailUpdate {
-    public abstract String addNewUser(Map<String, String> profile) throws Exception;
 
-    public abstract boolean usernamePolicyMatch(String userName);
+    public abstract Map<String, Object> resolveTokenOwner(String accessToken, String uidHint);
 
-    public abstract boolean passwordPolicyMatch(String userPassword);
+    public abstract Map<String, String> getUserEntityByUsername(String username);
 
-    public abstract String updateUser(Map<String, String> profile) throws Exception;
+    public abstract Map<String, Object> verifyChangeRequest(String inum, String password, String newEmail);
 
-    public abstract String sendEmail(String to, String lang);
+    public abstract Map<String, Object> issueEmailOtp(String inum, String email, String lang);
+
+    public abstract boolean verifyOtp(String expected, String provided);
+
+    public abstract Map<String, Object> applyEmailChange(String inum, String newEmail);
 
     public abstract String sendEmailUpdateSuccess(String to, String lang);
 
-    public abstract Map<String, String> getUserEntityByInum(String inum);
+    public abstract String notifyOldAddress(String oldEmail, String lang);
 
-    public static EmailUpdate getInstance(){
-        return  JansEmailUpdate.getInstance();
-    }    
+    public static EmailUpdate getInstance() {
+        return JansEmailUpdate.getInstance();
+    }
 }

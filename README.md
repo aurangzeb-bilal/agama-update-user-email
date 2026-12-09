@@ -1,36 +1,25 @@
 # agama-update-user-email
 
-Agama project for the Phi Wallet identity server (Janssen). It lets a signed-in
-user change the email address on their own account.
+Agama project for the Phi Wallet Janssen server. Lets a signed-in user change
+their own email address.
 
 Flow: `org.gluu.agama.update.email`
 
-## What the flow checks
+## Steps
 
-1. The account is taken from the access token. Nothing in the request can select
-   another account.
-2. The token must carry the `email` scope and belong to an active user.
-3. The user's current password, limited to five wrong attempts per day.
-4. A six-digit code sent to the new address, limited to five emails per hour.
+1. Access token. The account is taken from the token.
+2. Current password and the new email.
+3. OTP sent to the new email.
 
-On success only the `mail` attribute changes. The new address receives a
-confirmation and the previous address receives a notice.
+Limits per user: 5 wrong passwords per day, 5 OTP emails per hour.
 
 ## Layout
 
-- `projects/update-user-email/code` - the flow
-- `projects/update-user-email/lib` - Java (compiled as Groovy) and email templates
+- `projects/update-user-email/code` - flow
+- `projects/update-user-email/lib` - Java and email templates
 - `projects/update-user-email/web` - page templates
-- `ads.json` - Agama Lab project index
 
-## Notes for editing
+## Notes
 
-- Java under `lib/` is compiled as Groovy. Never start a line with `+`, and do not
-  put `$` inside double-quoted strings.
-- Do not log the access token, the password or the verification code.
+- Java in `lib/` is compiled as Groovy. Do not start a line with `+`.
 - After deploying: undeploy, redeploy, restart jans-auth.
-
-## History
-
-Version 0.1.0 replaces 0.0.1, which accepted any valid access token together with
-a username and inum supplied by the client.
