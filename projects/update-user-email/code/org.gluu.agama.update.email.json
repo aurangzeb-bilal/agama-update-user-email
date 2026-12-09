@@ -548,7 +548,7 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": true
+			"selected": false
 		},
 		{
 			"id": "repeatNode-eb33ea61-0414-4808-87b8-4166f181eb6f",
@@ -925,7 +925,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": "\"ExceededTheNumberOfAttemptsAllowed\"",
+					"returnVariable": "ExceededTheNumberOfAttemptsAllowed",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -933,7 +933,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": true
 		},
 		{
 			"id": "assignmentNode-1eadd6dd-566e-44c8-a006-e49190fd7ae0",
@@ -3253,8 +3254,8 @@
 		}
 	],
 	"viewport": {
-		"x": -1072.5104703774596,
-		"y": 107.93912409068855,
+		"x": -1645.5104703774596,
+		"y": 72.93912409068855,
 		"zoom": 0.5
 	}
 }
