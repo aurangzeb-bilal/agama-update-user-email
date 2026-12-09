@@ -1845,7 +1845,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "logNode-3d5a7df7-1617-4c06-a128-d0c1b798b333",
@@ -2053,7 +2054,7 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": true
+			"selected": false
 		},
 		{
 			"id": "logNode-f44207be-3cc1-4bff-9e1c-39fde9f88bd5",
@@ -2112,7 +2113,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": "\"ExceededTheNumberOfAttemptsAllowed\"",
+					"returnVariable": " ExceededTheNumberOfAttemptsAllowed",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -2120,7 +2121,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": true
 		},
 		{
 			"id": "logNode-ae82868f-d678-42f1-9d41-afc17f871f63",
@@ -3257,8 +3259,8 @@
 		}
 	],
 	"viewport": {
-		"x": -2603.5104703774596,
-		"y": -68.06087590931145,
+		"x": -1678.5104703774596,
+		"y": 118.93912409068855,
 		"zoom": 0.5
 	}
 }
