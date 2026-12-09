@@ -14,7 +14,9 @@
             "authentication"
         ],
         "noDirectLaunch": [],
-        "configs": {},
+        "configs": {
+            "org.gluu.agama.update.email": {}
+        },
         "name": "update-user-email"
     }
 }
