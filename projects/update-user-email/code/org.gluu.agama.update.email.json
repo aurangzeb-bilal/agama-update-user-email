@@ -114,7 +114,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "repeatNode-2b698cc6-b108-479c-947f-e668b8c028b4",
@@ -184,7 +185,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "assignmentNode-98e4b236-3fa1-4bde-af05-80bd30b0cbc3",
@@ -226,7 +228,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "callNode-8490d6bc-f3ee-490b-b5bf-05ed9c28ebb6",
@@ -266,7 +269,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "assignmentNode-a10bca38-6156-4a94-bc7d-eaf71253aae8",
@@ -497,7 +501,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "assignmentNode-33115d9a-f1a6-4171-8c1d-1fbb8e8c70c2",
@@ -518,8 +523,8 @@
 					"assignments": [
 						{
 							"variableTypeCheck": true,
-							"assignmentExpression": "\"\"",
-							"assignedVariableName": "userView.errorMessage"
+							"assignmentExpression": "userView",
+							"assignedVariableName": "pageData"
 						}
 					],
 					"nodeIcon": "material-symbols:equal",
@@ -597,15 +602,14 @@
 					"hasComment": true,
 					"comment": " Current password and new email",
 					"previousNodeId": "repeatNode-eb33ea61-0414-4808-87b8-4166f181eb6f",
-					"arguments": [
-						"userView"
-					]
+					"arguments": "pageData"
 				}
 			},
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "assignmentNode-88d77ab7-9c7d-4aff-b433-aac0ef87d20c",
@@ -688,7 +692,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "assignmentNode-43b21342-a56f-41be-ad3b-3b2f0a3d2994",
@@ -794,9 +799,14 @@
 				"agamaData": {
 					"assignments": [
 						{
-							"variableTypeCheck": false,
+							"variableTypeCheck": true,
+							"assignmentExpression": "{}",
+							"assignedVariableName": "pageData"
+						},
+						{
+							"variableTypeCheck": true,
 							"assignmentExpression": "check.errorMessage",
-							"assignedVariableName": "userView.errorMessage"
+							"assignedVariableName": "pageData.errorMessage"
 						}
 					],
 					"nodeIcon": "material-symbols:equal",
@@ -813,7 +823,7 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": false
+			"selected": true
 		},
 		{
 			"id": "whenNode-a1c474d7-737f-4236-af97-fc9821e15e66",
@@ -1824,7 +1834,7 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": true
+			"selected": false
 		},
 		{
 			"id": "logNode-3d5a7df7-1617-4c06-a128-d0c1b798b333",
@@ -3434,8 +3444,8 @@
 		}
 	],
 	"viewport": {
-		"x": -3486.059445698014,
-		"y": -2.321573980799144,
-		"zoom": 0.5
+		"x": -1830.4267443000058,
+		"y": 76.95542078984874,
+		"zoom": 0.5709251247377649
 	}
 }
