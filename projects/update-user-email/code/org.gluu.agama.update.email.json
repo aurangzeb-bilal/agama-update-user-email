@@ -60,7 +60,7 @@
 						},
 						{
 							"variableTypeCheck": true,
-							"assignmentExpression": "",
+							"assignmentExpression": "\"\"",
 							"assignedVariableName": "uiFeedback.errorMessage"
 						}
 					],
@@ -76,7 +76,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": true
 		},
 		{
 			"id": "callNode-dc936883-36e3-401d-bbd3-3df9816df692",
@@ -3243,8 +3244,8 @@
 		}
 	],
 	"viewport": {
-		"x": 442.1310729980469,
-		"y": 277.4583282470703,
+		"x": 58.131072998046875,
+		"y": 116.45832824707031,
 		"zoom": 0.5
 	}
 }
