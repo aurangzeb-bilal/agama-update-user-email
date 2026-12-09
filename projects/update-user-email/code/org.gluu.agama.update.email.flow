@@ -2,7 +2,7 @@ Flow org.gluu.agama.update.email
      Basepath ""
      Timeout 900 seconds
 uiFeedback = {}
-uiFeedback.errorMessage = __________
+uiFeedback.errorMessage = ""
 //  Update service
 emailUpdateService = Call org.gluu.agama.user.EmailUpdate#getInstance 
 Repeat 2 times max
@@ -36,16 +36,16 @@ Repeat 2 times max
                     userView.errorMessage = check.errorMessage
                     When check.fatal is true
                          Log "@warn Email update stopped for user %" inum
-                         it_ksqyn = {success:false, error: ""ExceededTheNumberOfAttemptsAllowed""}
-                         Finish it_ksqyn
+                         it_datxx = {success:false, error: ""ExceededTheNumberOfAttemptsAllowed""}
+                         Finish it_datxx
                Otherwise
                     email = check.email
                     //  Send OTP to the new email
                     otp = Call emailUpdateService issueEmailOtp inum email lang
                     When otp.sent is false
                          Log "@warn Verification code could not be sent for user %" inum
-                         it_opdfm = {success:false, error: ""VerificationCodeNotSent""}
-                         Finish it_opdfm
+                         it_xttpg = {success:false, error: ""VerificationCodeNotSent""}
+                         Finish it_xttpg
                     otpCode = otp.code
                     uiFeedback.email = email
                     uiFeedback.matches = true
@@ -73,21 +73,21 @@ Repeat 2 times max
                                         sentNew = Call emailUpdateService sendEmailUpdateSuccess email lang
                                         sentOld = Call emailUpdateService notifyOldAddress oldEmail lang
                                         acknowledgementInput = RRF "acknowledgementEmail.ftlh" 
-                                        it_ztdtq = {success:true, data: { userId: userName, email: email}}
-                                        Finish it_ztdtq
+                                        it_gaevd = {success:true, data: { userId: userName, email: email}}
+                                        Finish it_gaevd
                                    Otherwise
                                         Log "@error Email update could not be saved for user %" inum
-                                        it_ilzqp = {success:false, error: ""User update failed""}
-                                        Finish it_ilzqp
+                                        it_bzauk = {success:false, error: ""User update failed""}
+                                        Finish it_bzauk
                               Otherwise
                                    Log "@info Wrong code entered by user %" inum
                                    uiFeedback.errorMessage = OTP doesn't match
                     Log "@warn Code attempts used up for user %" inum
-                    it_qhdjt = {success:false, error: ""ExceededTheNumberOfAttemptsAllowed""}
-                    Finish it_qhdjt
+                    it_jhbap = {success:false, error: ""ExceededTheNumberOfAttemptsAllowed""}
+                    Finish it_jhbap
           Log "@warn Password or email attempts used up for user %" inum
-          it_yhgru = {success:false, error: ""ExceededTheNumberOfAttemptsAllowed""}
-          Finish it_yhgru
+          it_vusky = {success:false, error: ""ExceededTheNumberOfAttemptsAllowed""}
+          Finish it_vusky
 Log "@warn Email update ended without a valid access token"
-it_jpjzj = {success:false, error: ""Access token is invalid or expired""}
-Finish it_jpjzj
+it_uhbyr = {success:false, error: ""Access token is invalid or expired""}
+Finish it_uhbyr
