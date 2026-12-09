@@ -2122,7 +2122,7 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": true
+			"selected": false
 		},
 		{
 			"id": "logNode-ae82868f-d678-42f1-9d41-afc17f871f63",
@@ -2181,7 +2181,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": "\"Access token is invalid or expired\"",
+					"returnVariable": "AccessTokenIsInvalid",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -2189,7 +2189,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": true
 		}
 	],
 	"edges": [
@@ -3259,8 +3260,8 @@
 		}
 	],
 	"viewport": {
-		"x": -1678.5104703774596,
-		"y": 118.93912409068855,
+		"x": -521.5104703774596,
+		"y": -11.060875909311449,
 		"zoom": 0.5
 	}
 }
