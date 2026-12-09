@@ -23,29 +23,30 @@ Repeat 2 times max
           lang = owner.lang
           Log "@info Email update started for user %" inum
           userView = Call emailUpdateService getUserEntityByUsername userName
-          userView.errorMessage = ""
+          pageData = userView
           Repeat 3 times max
                //  Current password and new email
-               userInput = RRF "updateUserEmail.ftlh" userView
+               userInput = RRF "updateUserEmail.ftlh" pageData
                password = userInput.password
                newEmail = userInput.mail
                check = Call emailUpdateService verifyChangeRequest inum password newEmail
                password = ""
                userInput = {}
                When check.ok is false
-                    userView.errorMessage = check.errorMessage
+                    pageData = {}
+                    pageData.errorMessage = check.errorMessage
                     When check.fatal is true
                          Log "@warn Email update stopped for user %" inum
-                         it_dlxth = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
-                         Finish it_dlxth
+                         it_xoimj = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+                         Finish it_xoimj
                Otherwise
                     email = check.email
                     //  Send OTP to the new email
                     otp = Call emailUpdateService issueEmailOtp inum email lang
                     When otp.sent is false
                          Log "@warn Verification code could not be sent for user %" inum
-                         it_ekrki = {success:false, error: "VerificationCodeNotSent"}
-                         Finish it_ekrki
+                         it_posqw = {success:false, error: "VerificationCodeNotSent"}
+                         Finish it_posqw
                     otpCode = otp.code
                     uiFeedback.email = email
                     uiFeedback.matches = true
@@ -74,21 +75,21 @@ Repeat 2 times max
                                         sentNew = Call emailUpdateService sendEmailUpdateSuccess email lang
                                         sentOld = Call emailUpdateService notifyOldAddress oldEmail lang
                                         acknowledgementInput = RRF "acknowledgementEmail.ftlh" 
-                                        it_xoqvc = {success:true, data: { userId: userName, email: email}}
-                                        Finish it_xoqvc
+                                        it_actbl = {success:true, data: { userId: userName, email: email}}
+                                        Finish it_actbl
                                    Otherwise
                                         Log "@error Email update could not be saved for user %" inum
-                                        it_ygacq = {success:false, error: "UserUpdateFailed"}
-                                        Finish it_ygacq
+                                        it_qfhna = {success:false, error: "UserUpdateFailed"}
+                                        Finish it_qfhna
                               Otherwise
                                    Log "@info Wrong code entered by user %" inum
                                    uiFeedback.errorMessage = "OTP doesn't match"
                     Log "@warn Code attempts used up for user %" inum
-                    it_ooknb = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
-                    Finish it_ooknb
+                    it_hxgwi = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+                    Finish it_hxgwi
           Log "@warn Password or email attempts used up for user %" inum
-          it_xuanu = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
-          Finish it_xuanu
+          it_opifd = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+          Finish it_opifd
 Log "@warn Email update ended without a valid access token"
-it_mrvct = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
-Finish it_mrvct
+it_kbdid = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+Finish it_kbdid
