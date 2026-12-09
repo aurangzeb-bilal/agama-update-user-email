@@ -1,143 +1,94 @@
 Flow org.gluu.agama.update.email
      Basepath ""
-     Timeout 500000 seconds
-//  Create  variable for UI feedback
+     Timeout 900 seconds
 uiFeedback = {}
 uiFeedback.errorMessage = ""
-emailObj = {}
-sendMail = true
-uiInput = {matches: true, resent: false}
-Repeat 6 times max
-     //  Retrieve user profile  from UI
+//  Update service
+emailUpdateService = Call org.gluu.agama.user.EmailUpdate#getInstance 
+Repeat 2 times max
+     //  Access token
      searchUserInput = RRF "searchUser.ftlh" uiFeedback
-     // When searchUserForm is submitted
-     When searchUserInput.formType is "searchUserForm"
-          // Validate access token first
-          accessToken = searchUserInput.access_token
-          // accessToken
-          Log "@info Validating access token: %" accessToken
-          //  create an instance of Update service
-          emailUpdateService = Call org.gluu.agama.user.EmailUpdate#getInstance 
-          // Validate the bearer token
-          authCheck = Call org.gluu.agama.update.JansEmailUpdate#validateBearerToken accessToken
-          // Check if token validation failed
-          When authCheck.valid is false
-               // CHANGED: Instead of Finish, set error message and continue loop
-               uiFeedback.errorMessage = authCheck.errorMessage
-          Otherwise
-               // Token is valid, proceed with user search
-               Log "@info Token validation successful for user" 
-               // assign username to a variable
-               userName = searchUserInput.uid
-               // get user by username
-               userWithUid = Call emailUpdateService getUserEntityByUsername userName
-               // when user with provided username not found
-               When userWithUid.empty is true
-                    // show error
-                    uiFeedback.errorMessage = "User not registered with this UserName"
+     accessToken = searchUserInput.access_token
+     uidHint = searchUserInput.uid
+     //  User the token belongs to
+     owner = Call emailUpdateService resolveTokenOwner accessToken uidHint
+     accessToken = ""
+     searchUserInput = {}
+     When owner.valid is false
+          Log "@warn Email update refused at the token check"
+          uiFeedback.errorMessage = owner.errorMessage
+     Otherwise
+          inum = owner.inum
+          userName = owner.uid
+          lang = owner.lang
+          Log "@info Email update started for user %" inum
+          userView = Call emailUpdateService getUserEntityByUsername userName
+          userView.errorMessage = ""
+          Repeat 3 times max
+               //  Current password and new email
+               userInput = RRF "updateUserEmail.ftlh" userView
+               password = userInput.password
+               newEmail = userInput.mail
+               check = Call emailUpdateService verifyChangeRequest inum password newEmail
+               password = ""
+               userInput = {}
+               When check.ok is false
+                    userView.errorMessage = check.errorMessage
+                    When check.fatal is true
+                         Log "@warn Email update stopped for user %" inum
+                         it_dlxth = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+                         Finish it_dlxth
                Otherwise
-                    // Display update user page
-                    userInput = RRF "updateUserEmail.ftlh" userWithUid
-                    // when fields values are not entered
-                    When userInput.empty is true
-                         // show error
-                         uiFeedback.errorMessage = "User input fields are empty"
-                         inum = userInput.inum
-                    Otherwise
-                         email = userInput.mail
-                         inum = userWithUid.inum
-                         lang = userWithUid.lang
-                         uiFeedback.errorMessage = ""
-                         // existingUserEmail
-                         existingUserEmail = Call emailUpdateService getUserEntityByMail email
-                         When existingUserEmail.empty is false
-                              // User already Registered with this mail
-                              uiFeedback.errorMessage = "User already Registered with this email"
-                              uiFeedback.matches = true
-                              email = userInput.mail
-                              Repeat 3 times max
-                                   emailOtpCred = RRF "emailOtp.ftlh" uiFeedback
-                                   When emailOtpCred.passcode is "101010"
-                                        // OTP doesn't match
-                                        uiFeedback.errorMessage = "OTP doesn't match"
-                                        uiFeedback.matches = true
-                                        email = userInput.mail
-                                   // OTP doesn't match
-                                   uiFeedback.errorMessage = "OTP doesn't match"
-                                   uiFeedback.matches = true
-                                   email = userInput.mail
-                              it_vppdb = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
-                              Finish it_vppdb
+                    email = check.email
+                    //  Send OTP to the new email
+                    otp = Call emailUpdateService issueEmailOtp inum email lang
+                    When otp.sent is false
+                         Log "@warn Verification code could not be sent for user %" inum
+                         it_ekrki = {success:false, error: "VerificationCodeNotSent"}
+                         Finish it_ekrki
+                    otpCode = otp.code
+                    uiFeedback.email = email
+                    uiFeedback.matches = true
+                    uiFeedback.errorMessage = ""
+                    Repeat 5 times max
+                         //  OTP
+                         emailOtpCreds = RRF "emailOtp.ftlh" uiFeedback
+                         When emailOtpCreds.resend is "yes"
+                              Log "@info User % asked for a new code" inum
+                              resent = Call emailUpdateService issueEmailOtp inum email lang
+                              When resent.sent is false
+                                   uiFeedback.errorMessage = "A new code could not be sent. Use the last code you received."
+                              Otherwise
+                                   otpCode = resent.code
+                                   uiFeedback.errorMessage = "A new OTP code has been send to you on your Email."
                          Otherwise
-                              Log "@info Send-Email-page-trigger"
-                              // sent Email otp
-                              otpCode = Call emailUpdateService sendEmail email lang
-                              // The OTP Code has been send to user.
-                              Log "@info OTP generated and send to: " email lang
-                              EmailOtpValidationResult = false
-                              EmailMax = Repeat 3 times max
-                                   // "Email OTP verification loop Started"
-                                   Log "@info Email OTP verification loop Started"
-                                   // uiFeedback.email/matches
-                                   uiFeedback.email = email
-                                   uiFeedback.matches = true
-                                   //  Show UI to collect OTP code from user.
-                                   emailOtpCreds = RRF "emailOtp.ftlh" uiFeedback
-                                   When emailOtpCreds.resend is "yes"
-                                        // Log new code request
-                                        Log "@info User has requested a new code."
-                                        // Resend Email otp
-                                        otpCode = Call emailUpdateService sendEmail email lang
-                                        When otpCode is null
-                                             Log "@info Fail to resend new code to user. " otpCode
-                                             // Provide feedback about the otp resend error to user.
-                                             uiFeedback.infoMessage = "Error occurs while sending new code to you. Please contact site administrator."
-                                        // Log code resend
-                                        Log "@info New OTP code send successfully!" otpCode
-                                        // Provide feedback about the error message to user.
-                                        uiFeedback.errorMessage = "A new OTP code has been send to you on your Email."
+                              passcode = emailOtpCreds.passcode
+                              matched = Call emailUpdateService verifyOtp otpCode passcode
+                              When matched is true
+                                   //  Update the email
+                                   change = Call emailUpdateService applyEmailChange inum email
+                                   When change.ok is true
+                                        Log "@info Email updated for user %" inum
+                                        oldEmail = change.oldEmail
+                                        //  Notify new and old email
+                                        sentNew = Call emailUpdateService sendEmailUpdateSuccess email lang
+                                        sentOld = Call emailUpdateService notifyOldAddress oldEmail lang
+                                        acknowledgementInput = RRF "acknowledgementEmail.ftlh" 
+                                        it_xoqvc = {success:true, data: { userId: userName, email: email}}
+                                        Finish it_xoqvc
                                    Otherwise
-                                        // Add log entry with collected code in log file.
-                                        Log "@info otp provided by the user " 
-                                        When emailOtpCreds.passcode is otpCode
-                                             Log "@info Email Otp Verified"
-                                             // EmailOtpValidationResult:TRUE
-                                             EmailOtpValidationResult = true
-                                             // E-mail verification passed, initiating user provisioning flow
-                                             Log "@info E-mail verification passed, initiating user email update flow"
-                                             //  Check user already exist or not with username
-                                             userWithUid = Call emailUpdateService getUserEntityByInum inum
-                                             //  Call user registration service method to update a user
-                                             inum = Call emailUpdateService updateUser userInput
-                                             //  If user update success
-                                             When inum is not null
-                                                  //  Show user updation log
-                                                  Log "@info User % has been updated" inum email lang
-                                                  // emailUpdateSuccessMail
-                                                  emailUpdateSuccessMail = Call emailUpdateService sendEmailUpdateSuccess email lang
-                                                  // "Email send successfully"
-                                                  Log "@error Email send successfully"
-                                                  //  Show acknowledgement UI page for successful Update 
-                                                  acknowledgementInput = RRF "acknowledgementEmail.ftlh" 
-                                                  //  Finish the flow successfully
-                                                  Log "@info Finish the flow successfully"
-                                                  //  Finish the flow successfully
-                                                  it_tnsfz = {success:true, data: { userId: userName, email: email}}
-                                                  Finish it_tnsfz
-                                             Otherwise
-                                                  //  User update failed log
-                                                  Log "@info User update failed. Error : %" E
-                                                  uiFeedback.errorMessage = "User update failed"
-                                        Otherwise
-                                             Log "@info OTP doesn't match"
-                                             uiFeedback.errorMessage = "OTP doesn't match"
-                              uiFeedback.errorMessage = "You have reached the maximun email OTP verification"
-                              // Email OTP verification loop completed
-                              Log "@error You have reached the maximun email OTP verification"
-                              it_cmpeg = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
-                              Finish it_cmpeg
-//  Maximum attempt reached
-Log "@info Maximum attempt reached"
-//  User Registration flow failed
-it_ajtsd = {success:false, error: "User update flow reached max attempts try later"}
-Finish it_ajtsd
+                                        Log "@error Email update could not be saved for user %" inum
+                                        it_ygacq = {success:false, error: "UserUpdateFailed"}
+                                        Finish it_ygacq
+                              Otherwise
+                                   Log "@info Wrong code entered by user %" inum
+                                   uiFeedback.errorMessage = "OTP doesn't match"
+                    Log "@warn Code attempts used up for user %" inum
+                    it_ooknb = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+                    Finish it_ooknb
+          Log "@warn Password or email attempts used up for user %" inum
+          it_xuanu = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+          Finish it_xuanu
+Log "@warn Email update ended without a valid access token"
+it_mrvct = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+Finish it_mrvct

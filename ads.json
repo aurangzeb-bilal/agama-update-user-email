@@ -15,7 +15,9 @@
         ],
         "noDirectLaunch": [],
         "configs": {
-            "org.gluu.agama.update.email": {}
+            "org.gluu.agama.update.email": {},
+            "code": {},
+            "update": {}
         },
         "name": "update-user-email"
     }
