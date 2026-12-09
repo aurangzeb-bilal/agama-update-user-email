@@ -1,0 +1,20 @@
+{
+    "projectName": "update-user-email",
+    "description": "Update user email",
+    "type": "community",
+    "author": "PhiWallet",
+    "version": "0.1.0",
+    "authorWebsite": "https://phiwallet.com",
+    "githubUri": "https://github.com/phiwallet/agama-update-user-email",
+    "license": "apache-2.0",
+    "lastUpdated": "1796791083405",
+    "tags": [
+        "jans",
+        "authentication"
+    ],
+    "noDirectLaunch": [],
+    "configs": {
+        "org.gluu.agama.update.email": {}
+    },
+    "name": "update-user-email"
+}

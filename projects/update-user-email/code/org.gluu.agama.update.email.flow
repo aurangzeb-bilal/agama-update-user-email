@@ -1,0 +1,103 @@
+Flow org.gluu.agama.update.email
+     Basepath ""
+     Timeout 900 seconds
+//  The account to change is taken from the access token, never from the request
+uiFeedback = {}
+uiFeedback.errorMessage = ""
+//  create an instance of Update service
+emailUpdateService = Call org.gluu.agama.user.EmailUpdate#getInstance 
+Repeat 2 times max
+     //  Step 1: collect the access token
+     searchUserInput = RRF "searchUser.ftlh" uiFeedback
+     accessToken = searchUserInput.access_token
+     // Optional, sent by older app builds. Only compared with the token owner
+     uidHint = searchUserInput.uid
+     // Find the user the token belongs to and check the token scope
+     owner = Call emailUpdateService resolveTokenOwner accessToken uidHint
+     // The token is not needed again, so it is not kept in the flow state
+     accessToken = ""
+     searchUserInput = {}
+     When owner.valid is false
+          Log "@warn Email update refused at the token check"
+          uiFeedback.errorMessage = owner.errorMessage
+     Otherwise
+          inum = owner.inum
+          userName = owner.uid
+          lang = owner.lang
+          Log "@info Email update started for user %" inum
+          // Same page data as before, but always the token owner's own record
+          userView = Call emailUpdateService getUserEntityByUsername userName
+          userView.errorMessage = ""
+          Repeat 3 times max
+               //  Step 2: current password and the new email
+               userInput = RRF "updateUserEmail.ftlh" userView
+               password = userInput.password
+               newEmail = userInput.mail
+               // Check the password and the new address
+               check = Call emailUpdateService verifyChangeRequest inum password newEmail
+               // The password is not kept in the flow state
+               password = ""
+               userInput = {}
+               When check.ok is false
+                    userView.errorMessage = check.errorMessage
+                    When check.fatal is true
+                         Log "@warn Email update stopped for user %" inum
+                         it_fatal = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+                         Finish it_fatal
+               Otherwise
+                    email = check.email
+                    // Send the verification code to the new address
+                    otp = Call emailUpdateService issueEmailOtp inum email lang
+                    When otp.sent is false
+                         Log "@warn Verification code could not be sent for user %" inum
+                         it_nosend = {success:false, error: "VerificationCodeNotSent"}
+                         Finish it_nosend
+                    otpCode = otp.code
+                    uiFeedback.email = email
+                    uiFeedback.matches = true
+                    uiFeedback.errorMessage = ""
+                    Repeat 5 times max
+                         //  Step 3: collect the code
+                         emailOtpCreds = RRF "emailOtp.ftlh" uiFeedback
+                         When emailOtpCreds.resend is "yes"
+                              Log "@info User % asked for a new code" inum
+                              resent = Call emailUpdateService issueEmailOtp inum email lang
+                              When resent.sent is false
+                                   // The earlier code stays valid
+                                   uiFeedback.errorMessage = "A new code could not be sent. Use the last code you received."
+                              Otherwise
+                                   otpCode = resent.code
+                                   uiFeedback.errorMessage = "A new OTP code has been send to you on your Email."
+                         Otherwise
+                              passcode = emailOtpCreds.passcode
+                              matched = Call emailUpdateService verifyOtp otpCode passcode
+                              When matched is true
+                                   // Save the new address on the token owner's record
+                                   change = Call emailUpdateService applyEmailChange inum email
+                                   When change.ok is true
+                                        Log "@info Email updated for user %" inum
+                                        oldEmail = change.oldEmail
+                                        // Tell both the new and the previous address
+                                        sentNew = Call emailUpdateService sendEmailUpdateSuccess email lang
+                                        sentOld = Call emailUpdateService notifyOldAddress oldEmail lang
+                                        //  Show acknowledgement UI page for successful Update 
+                                        acknowledgementInput = RRF "acknowledgementEmail.ftlh" 
+                                        it_done = {success:true, data: { userId: userName, email: email}}
+                                        Finish it_done
+                                   Otherwise
+                                        Log "@error Email update could not be saved for user %" inum
+                                        it_nosave = {success:false, error: "User update failed"}
+                                        Finish it_nosave
+                              Otherwise
+                                   Log "@info Wrong code entered by user %" inum
+                                   uiFeedback.errorMessage = "OTP doesn't match"
+                    Log "@warn Code attempts used up for user %" inum
+                    it_otpmax = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+                    Finish it_otpmax
+          Log "@warn Password or email attempts used up for user %" inum
+          it_stepmax = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+          Finish it_stepmax
+//  Token attempts used up
+Log "@warn Email update ended without a valid access token"
+it_tokmax = {success:false, error: "Access token is invalid or expired"}
+Finish it_tokmax
