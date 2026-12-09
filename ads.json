@@ -2,11 +2,11 @@
     "update-user-email": {
         "projectName": "update-user-email",
         "description": "Update user email",
-        "type": "community",
+        "type": "",
         "author": "PhiWallet",
         "version": "0.1.0",
         "authorWebsite": "https://phiwallet.com",
-        "githubUri": "https://github.com/phiwallet/agama-update-user-email",
+        "githubUri": "https://github.com/aurangzeb-bilal/agama-update-user-email",
         "license": "apache-2.0",
         "lastUpdated": "1796791083405",
         "tags": [
