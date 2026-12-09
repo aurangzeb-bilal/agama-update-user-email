@@ -309,7 +309,8 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": false
+			"selected": false,
+			"dragging": false
 		},
 		{
 			"id": "whenNode-5afea33c-c32d-491b-93c7-83d92155015c",
@@ -350,7 +351,8 @@
 			"measured": {
 				"width": 110,
 				"height": 60
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "logNode-3843cd0e-7d02-4481-aa95-953de8e10dc1",
@@ -407,21 +409,6 @@
 							"variableTypeCheck": false,
 							"assignmentExpression": "owner.errorMessage",
 							"assignedVariableName": "uiFeedback.errorMessage"
-						},
-						{
-							"variableTypeCheck": false,
-							"assignmentExpression": "owner.inum",
-							"assignedVariableName": "inum"
-						},
-						{
-							"variableTypeCheck": false,
-							"assignmentExpression": "owner.uid",
-							"assignedVariableName": "userName"
-						},
-						{
-							"variableTypeCheck": false,
-							"assignmentExpression": "owner.lang",
-							"assignedVariableName": "lang"
 						}
 					],
 					"nodeIcon": "material-symbols:equal",
@@ -443,7 +430,7 @@
 			"id": "logNode-5e2db052-0493-4ef4-ad0e-c617e6e533c5",
 			"type": "logNode",
 			"position": {
-				"x": 2280,
+				"x": 2530,
 				"y": 110
 			},
 			"data": {
@@ -453,8 +440,7 @@
 					"x": 2280,
 					"y": 110
 				},
-				"previousNodeId": "whenNode-5afea33c-c32d-491b-93c7-83d92155015c",
-				"branching": "otherwise",
+				"previousNodeId": "assignmentNode-f98292bd-43a0-4f84-81c7-2a3946d2f764",
 				"agamaData": {
 					"logMessage": "\"Email update started for user %\" inum",
 					"logLevel": "info",
@@ -471,13 +457,14 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "callNode-819806fa-b4c6-49c2-bf40-ba90d7351312",
 			"type": "callNode",
 			"position": {
-				"x": 2530,
+				"x": 2780,
 				"y": 110
 			},
 			"data": {
@@ -516,7 +503,7 @@
 			"id": "assignmentNode-33115d9a-f1a6-4171-8c1d-1fbb8e8c70c2",
 			"type": "assignmentNode",
 			"position": {
-				"x": 2780,
+				"x": 3030,
 				"y": 110
 			},
 			"data": {
@@ -554,7 +541,7 @@
 			"id": "repeatNode-eb33ea61-0414-4808-87b8-4166f181eb6f",
 			"type": "repeatNode",
 			"position": {
-				"x": 3030,
+				"x": 3280,
 				"y": 110
 			},
 			"data": {
@@ -586,7 +573,7 @@
 			"id": "rrfNode-fd9e52a1-f7a5-4dc4-9ce7-7cf51903acdd",
 			"type": "rrfNode",
 			"position": {
-				"x": 3280,
+				"x": 3530,
 				"y": 360
 			},
 			"data": {
@@ -624,7 +611,7 @@
 			"id": "assignmentNode-88d77ab7-9c7d-4aff-b433-aac0ef87d20c",
 			"type": "assignmentNode",
 			"position": {
-				"x": 3530,
+				"x": 3780,
 				"y": 360
 			},
 			"data": {
@@ -666,7 +653,7 @@
 			"id": "callNode-c004f12d-d065-4fdf-a3af-78a60317a01c",
 			"type": "callNode",
 			"position": {
-				"x": 3780,
+				"x": 4030,
 				"y": 360
 			},
 			"data": {
@@ -707,7 +694,7 @@
 			"id": "assignmentNode-43b21342-a56f-41be-ad3b-3b2f0a3d2994",
 			"type": "assignmentNode",
 			"position": {
-				"x": 4030,
+				"x": 4280,
 				"y": 360
 			},
 			"data": {
@@ -750,7 +737,7 @@
 			"id": "whenNode-62ad35bb-637c-48c9-acab-1a6173a90928",
 			"type": "whenNode",
 			"position": {
-				"x": 4280,
+				"x": 4530,
 				"y": 430
 			},
 			"data": {
@@ -785,13 +772,14 @@
 			"measured": {
 				"width": 110,
 				"height": 60
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "assignmentNode-7668dd4c-5654-4c3b-bfb5-45766fa2965f",
 			"type": "assignmentNode",
 			"position": {
-				"x": 4530,
+				"x": 4780,
 				"y": 630
 			},
 			"data": {
@@ -831,7 +819,7 @@
 			"id": "whenNode-a1c474d7-737f-4236-af97-fc9821e15e66",
 			"type": "whenNode",
 			"position": {
-				"x": 4780,
+				"x": 5030,
 				"y": 700
 			},
 			"data": {
@@ -866,13 +854,14 @@
 			"measured": {
 				"width": 110,
 				"height": 60
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "logNode-a2b52c1c-17a7-4639-a01b-0cffb2a79940",
 			"type": "logNode",
 			"position": {
-				"x": 5030,
+				"x": 5280,
 				"y": 900
 			},
 			"data": {
@@ -906,7 +895,7 @@
 			"id": "finishNode-16e212a8-ff14-440b-9cf0-6421c51331f5",
 			"type": "finishNode",
 			"position": {
-				"x": 5280,
+				"x": 5530,
 				"y": 900
 			},
 			"data": {
@@ -940,7 +929,7 @@
 			"id": "assignmentNode-1eadd6dd-566e-44c8-a006-e49190fd7ae0",
 			"type": "assignmentNode",
 			"position": {
-				"x": 4530,
+				"x": 4780,
 				"y": 180
 			},
 			"data": {
@@ -980,7 +969,7 @@
 			"id": "callNode-fcd57e3a-0024-4cbe-a3f2-80188521e178",
 			"type": "callNode",
 			"position": {
-				"x": 4780,
+				"x": 5030,
 				"y": 180
 			},
 			"data": {
@@ -1021,7 +1010,7 @@
 			"id": "whenNode-116f4293-8af0-40f3-96e7-00e9e5d26536",
 			"type": "whenNode",
 			"position": {
-				"x": 5030,
+				"x": 5280,
 				"y": 250
 			},
 			"data": {
@@ -1056,13 +1045,14 @@
 			"measured": {
 				"width": 110,
 				"height": 60
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "logNode-e9dc25aa-8564-42f8-bcdd-b52c408b59c7",
 			"type": "logNode",
 			"position": {
-				"x": 5280,
+				"x": 5530,
 				"y": 450
 			},
 			"data": {
@@ -1096,7 +1086,7 @@
 			"id": "finishNode-d954eca7-275c-4c6b-88fc-33a15f9b15aa",
 			"type": "finishNode",
 			"position": {
-				"x": 5530,
+				"x": 5780,
 				"y": 450
 			},
 			"data": {
@@ -1130,7 +1120,7 @@
 			"id": "assignmentNode-e940a1ed-7441-4aa5-a415-58f3ad48cd1f",
 			"type": "assignmentNode",
 			"position": {
-				"x": 5280,
+				"x": 5530,
 				"y": 180
 			},
 			"data": {
@@ -1185,7 +1175,7 @@
 			"id": "repeatNode-847b388b-0a14-473b-bac8-45ba1c44bc89",
 			"type": "repeatNode",
 			"position": {
-				"x": 5530,
+				"x": 5780,
 				"y": 180
 			},
 			"data": {
@@ -1217,7 +1207,7 @@
 			"id": "rrfNode-eba1534a-0295-491b-9769-e98337ee8f74",
 			"type": "rrfNode",
 			"position": {
-				"x": 5780,
+				"x": 6030,
 				"y": 430
 			},
 			"data": {
@@ -1255,7 +1245,7 @@
 			"id": "whenNode-93703fec-3451-425b-a144-b5078c809e09",
 			"type": "whenNode",
 			"position": {
-				"x": 6030,
+				"x": 6280,
 				"y": 500
 			},
 			"data": {
@@ -1290,13 +1280,14 @@
 			"measured": {
 				"width": 110,
 				"height": 60
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "logNode-b45c0977-ba70-4289-b055-af98d74d0ba2",
 			"type": "logNode",
 			"position": {
-				"x": 6280,
+				"x": 6530,
 				"y": 700
 			},
 			"data": {
@@ -1330,7 +1321,7 @@
 			"id": "callNode-2b65a781-2eb2-45a7-8029-411576ebce10",
 			"type": "callNode",
 			"position": {
-				"x": 6530,
+				"x": 6780,
 				"y": 700
 			},
 			"data": {
@@ -1371,7 +1362,7 @@
 			"id": "whenNode-a2fdf59e-7fb5-4ae5-930d-c3573e6fdbb6",
 			"type": "whenNode",
 			"position": {
-				"x": 6780,
+				"x": 7030,
 				"y": 770
 			},
 			"data": {
@@ -1406,14 +1397,15 @@
 			"measured": {
 				"width": 110,
 				"height": 60
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "assignmentNode-828e2a84-489c-4733-8eb7-69d995669b50",
 			"type": "assignmentNode",
 			"position": {
-				"x": 7030,
-				"y": 970
+				"x": 6786.427107133214,
+				"y": 1276.4928447640525
 			},
 			"data": {
 				"id": "assignmentNode-828e2a84-489c-4733-8eb7-69d995669b50",
@@ -1430,21 +1422,6 @@
 							"variableTypeCheck": true,
 							"assignmentExpression": "\"A new code could not be sent. Use the last code you received.\"",
 							"assignedVariableName": "uiFeedback.errorMessage"
-						},
-						{
-							"variableTypeCheck": false,
-							"assignmentExpression": "resent.code",
-							"assignedVariableName": "otpCode"
-						},
-						{
-							"variableTypeCheck": true,
-							"assignmentExpression": "\"A new OTP code has been send to you on your Email.\"",
-							"assignedVariableName": "uiFeedback.errorMessage"
-						},
-						{
-							"variableTypeCheck": false,
-							"assignmentExpression": "emailOtpCreds.passcode",
-							"assignedVariableName": "passcode"
 						}
 					],
 					"nodeIcon": "material-symbols:equal",
@@ -1461,13 +1438,14 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": false
+			"selected": false,
+			"dragging": false
 		},
 		{
 			"id": "callNode-9d9b1551-8448-4d04-b29a-1eacffcd2945",
 			"type": "callNode",
 			"position": {
-				"x": 6280,
+				"x": 6780,
 				"y": 250
 			},
 			"data": {
@@ -1477,8 +1455,7 @@
 					"x": 6280,
 					"y": 250
 				},
-				"previousNodeId": "whenNode-93703fec-3451-425b-a144-b5078c809e09",
-				"branching": "otherwise",
+				"previousNodeId": "assignmentNode-ac30703d-5459-4222-8aff-9fc8492474bb",
 				"agamaData": {
 					"javaClassName": "",
 					"javaMethodName": "verifyOtp",
@@ -1503,13 +1480,14 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "whenNode-53b85787-489b-48ae-b55b-82385d64fca8",
 			"type": "whenNode",
 			"position": {
-				"x": 6530,
+				"x": 7030,
 				"y": 320
 			},
 			"data": {
@@ -1550,7 +1528,7 @@
 			"id": "callNode-1e3ca868-05cd-499e-9768-6a3a048abec0",
 			"type": "callNode",
 			"position": {
-				"x": 6780,
+				"x": 7280,
 				"y": 520
 			},
 			"data": {
@@ -1592,7 +1570,7 @@
 			"id": "whenNode-f5c57fa3-2e14-4b6e-95b3-9cc2e378e3dc",
 			"type": "whenNode",
 			"position": {
-				"x": 7030,
+				"x": 7530,
 				"y": 590
 			},
 			"data": {
@@ -1633,7 +1611,7 @@
 			"id": "logNode-da4a7def-9114-43c8-862f-6855eeca2e1d",
 			"type": "logNode",
 			"position": {
-				"x": 7280,
+				"x": 7780,
 				"y": 790
 			},
 			"data": {
@@ -1667,7 +1645,7 @@
 			"id": "assignmentNode-b5a99038-2fec-4889-9bf4-18e11c04f3b5",
 			"type": "assignmentNode",
 			"position": {
-				"x": 7530,
+				"x": 8030,
 				"y": 790
 			},
 			"data": {
@@ -1704,7 +1682,7 @@
 			"id": "callNode-877fec43-b836-4227-a368-9a9c89bef0ff",
 			"type": "callNode",
 			"position": {
-				"x": 7780,
+				"x": 8280,
 				"y": 790
 			},
 			"data": {
@@ -1744,7 +1722,7 @@
 			"id": "callNode-44599493-d1fd-42a7-8eb2-67765d5c3fae",
 			"type": "callNode",
 			"position": {
-				"x": 8030,
+				"x": 8530,
 				"y": 790
 			},
 			"data": {
@@ -1784,7 +1762,7 @@
 			"id": "rrfNode-e9e49fc4-b8c4-4519-a35d-c05a5d7de1df",
 			"type": "rrfNode",
 			"position": {
-				"x": 8280,
+				"x": 8780,
 				"y": 790
 			},
 			"data": {
@@ -1818,7 +1796,7 @@
 			"id": "finishNode-f25a1834-eaee-4510-88f9-7de06c0b12f6",
 			"type": "finishNode",
 			"position": {
-				"x": 8530,
+				"x": 9030,
 				"y": 790
 			},
 			"data": {
@@ -1852,7 +1830,7 @@
 			"id": "logNode-3d5a7df7-1617-4c06-a128-d0c1b798b333",
 			"type": "logNode",
 			"position": {
-				"x": 7280,
+				"x": 7780,
 				"y": 340
 			},
 			"data": {
@@ -1886,7 +1864,7 @@
 			"id": "finishNode-9ea55db7-efd6-40d5-aba2-217ab4349267",
 			"type": "finishNode",
 			"position": {
-				"x": 7530,
+				"x": 8030,
 				"y": 340
 			},
 			"data": {
@@ -1914,13 +1892,14 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": false
+			"selected": false,
+			"dragging": false
 		},
 		{
 			"id": "logNode-679d9a0b-c5cc-44df-9ea9-a2b505cc4a04",
 			"type": "logNode",
 			"position": {
-				"x": 6780,
+				"x": 7280,
 				"y": 70
 			},
 			"data": {
@@ -1954,7 +1933,7 @@
 			"id": "assignmentNode-987fe85d-86b4-43dc-8bf1-595beac882a3",
 			"type": "assignmentNode",
 			"position": {
-				"x": 7030,
+				"x": 7530,
 				"y": 70
 			},
 			"data": {
@@ -1992,7 +1971,7 @@
 			"id": "logNode-179cb3bb-7876-4298-b8f7-3092b2aeb426",
 			"type": "logNode",
 			"position": {
-				"x": 5780,
+				"x": 6030,
 				"y": 180
 			},
 			"data": {
@@ -2026,7 +2005,7 @@
 			"id": "finishNode-fd3a3bc1-1be3-482a-82b1-95aeb5abc0d3",
 			"type": "finishNode",
 			"position": {
-				"x": 6030,
+				"x": 6280,
 				"y": 180
 			},
 			"data": {
@@ -2060,7 +2039,7 @@
 			"id": "logNode-f44207be-3cc1-4bff-9e1c-39fde9f88bd5",
 			"type": "logNode",
 			"position": {
-				"x": 3280,
+				"x": 3530,
 				"y": 110
 			},
 			"data": {
@@ -2094,7 +2073,7 @@
 			"id": "finishNode-f285b96d-df1a-4b17-bd24-1caf2e324f55",
 			"type": "finishNode",
 			"position": {
-				"x": 3530,
+				"x": 3780,
 				"y": 110
 			},
 			"data": {
@@ -2113,7 +2092,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": " ExceededTheNumberOfAttemptsAllowed",
+					"returnVariable": "ExceededTheNumberOfAttemptsAllowed",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -2159,6 +2138,55 @@
 			}
 		},
 		{
+			"id": "assignmentNode-f98292bd-43a0-4f84-81c7-2a3946d2f764",
+			"type": "assignmentNode",
+			"position": {
+				"x": 2280,
+				"y": 110
+			},
+			"data": {
+				"id": "assignmentNode-f98292bd-43a0-4f84-81c7-2a3946d2f764",
+				"type": "assignmentNode",
+				"position": {
+					"x": 2280,
+					"y": 110
+				},
+				"previousNodeId": "whenNode-5afea33c-c32d-491b-93c7-83d92155015c",
+				"branching": "otherwise",
+				"agamaData": {
+					"assignments": [
+						{
+							"variableTypeCheck": true,
+							"assignmentExpression": "owner.inum",
+							"assignedVariableName": "inum"
+						},
+						{
+							"variableTypeCheck": true,
+							"assignmentExpression": "owner.uid",
+							"assignedVariableName": "userName"
+						},
+						{
+							"variableTypeCheck": true,
+							"assignmentExpression": "owner.lang",
+							"assignedVariableName": "lang"
+						}
+					],
+					"nodeIcon": "material-symbols:equal",
+					"nodeColor": "",
+					"titleColor": "",
+					"descColor": "",
+					"displayName": "",
+					"hasComment": true,
+					"comment": ""
+				}
+			},
+			"measured": {
+				"width": 170,
+				"height": 123
+			},
+			"selected": false
+		},
+		{
 			"id": "finishNode-09045d06-0c4b-4ed0-9858-461c559d5ace",
 			"type": "finishNode",
 			"position": {
@@ -2190,7 +2218,91 @@
 				"width": 170,
 				"height": 123
 			},
+			"selected": false
+		},
+		{
+			"id": "assignmentNode-ac30703d-5459-4222-8aff-9fc8492474bb",
+			"type": "assignmentNode",
+			"position": {
+				"x": 6530,
+				"y": 250
+			},
+			"data": {
+				"id": "assignmentNode-ac30703d-5459-4222-8aff-9fc8492474bb",
+				"type": "assignmentNode",
+				"position": {
+					"x": 6530,
+					"y": 250
+				},
+				"previousNodeId": "whenNode-93703fec-3451-425b-a144-b5078c809e09",
+				"branching": "otherwise",
+				"agamaData": {
+					"assignments": [
+						{
+							"variableTypeCheck": true,
+							"assignmentExpression": "emailOtpCreds.passcode",
+							"assignedVariableName": "passcode"
+						}
+					],
+					"nodeIcon": "material-symbols:equal",
+					"nodeColor": "",
+					"titleColor": "",
+					"descColor": "",
+					"displayName": "",
+					"hasComment": true,
+					"comment": ""
+				}
+			},
+			"measured": {
+				"width": 170,
+				"height": 123
+			},
 			"selected": true
+		},
+		{
+			"id": "assignmentNode-aeeadbc4-a2fb-4e9a-aed8-5e524907be63",
+			"type": "assignmentNode",
+			"position": {
+				"x": 7309.85319916533,
+				"y": 1033.4750256436723
+			},
+			"data": {
+				"id": "assignmentNode-aeeadbc4-a2fb-4e9a-aed8-5e524907be63",
+				"type": "assignmentNode",
+				"position": {
+					"x": 7280,
+					"y": 520
+				},
+				"previousNodeId": "whenNode-a2fdf59e-7fb5-4ae5-930d-c3573e6fdbb6",
+				"branching": "otherwise",
+				"agamaData": {
+					"assignments": [
+						{
+							"variableTypeCheck": true,
+							"assignmentExpression": "resent.code",
+							"assignedVariableName": "otpCode"
+						},
+						{
+							"variableTypeCheck": true,
+							"assignmentExpression": "\"A new OTP code has been send to you on your Email.\"",
+							"assignedVariableName": "uiFeedback.errorMessage"
+						}
+					],
+					"nodeIcon": "material-symbols:equal",
+					"nodeColor": "",
+					"titleColor": "",
+					"descColor": "",
+					"displayName": "",
+					"hasComment": true,
+					"comment": ""
+				}
+			},
+			"measured": {
+				"width": 170,
+				"height": 123
+			},
+			"selected": false,
+			"dragging": false
 		}
 	],
 	"edges": [
@@ -2383,25 +2495,6 @@
 			},
 			"labelShowBg": true,
 			"sourceHandle": ""
-		},
-		{
-			"id": "whenNode-5afea33c-c32d-491b-93c7-83d92155015c-logNode-5e2db052-0493-4ef4-ad0e-c617e6e533c5",
-			"type": "default",
-			"source": "whenNode-5afea33c-c32d-491b-93c7-83d92155015c",
-			"target": "logNode-5e2db052-0493-4ef4-ad0e-c617e6e533c5",
-			"labelBgPadding": [
-				8,
-				4
-			],
-			"labelBgBorderRadius": 4,
-			"label": "otherwise",
-			"labelBgStyle": {
-				"fill": "#009688",
-				"color": "#ffffff",
-				"fillOpacity": 0.7
-			},
-			"labelShowBg": true,
-			"sourceHandle": "source_whenNode-5afea33c-c32d-491b-93c7-83d92155015c_otherwise"
 		},
 		{
 			"id": "logNode-5e2db052-0493-4ef4-ad0e-c617e6e533c5-callNode-819806fa-b4c6-49c2-bf40-ba90d7351312",
@@ -2879,25 +2972,6 @@
 			"sourceHandle": "source_whenNode-a2fdf59e-7fb5-4ae5-930d-c3573e6fdbb6_success"
 		},
 		{
-			"id": "whenNode-93703fec-3451-425b-a144-b5078c809e09-callNode-9d9b1551-8448-4d04-b29a-1eacffcd2945",
-			"type": "default",
-			"source": "whenNode-93703fec-3451-425b-a144-b5078c809e09",
-			"target": "callNode-9d9b1551-8448-4d04-b29a-1eacffcd2945",
-			"labelBgPadding": [
-				8,
-				4
-			],
-			"labelBgBorderRadius": 4,
-			"label": "otherwise",
-			"labelBgStyle": {
-				"fill": "#009688",
-				"color": "#ffffff",
-				"fillOpacity": 0.7
-			},
-			"labelShowBg": true,
-			"sourceHandle": "source_whenNode-93703fec-3451-425b-a144-b5078c809e09_otherwise"
-		},
-		{
 			"id": "callNode-9d9b1551-8448-4d04-b29a-1eacffcd2945-whenNode-53b85787-489b-48ae-b55b-82385d64fca8",
 			"type": "default",
 			"source": "callNode-9d9b1551-8448-4d04-b29a-1eacffcd2945",
@@ -3257,11 +3331,106 @@
 			},
 			"labelShowBg": true,
 			"sourceHandle": ""
+		},
+		{
+			"id": "whenNode-5afea33c-c32d-491b-93c7-83d92155015c-assignmentNode-f98292bd-43a0-4f84-81c7-2a3946d2f764",
+			"type": "default",
+			"source": "whenNode-5afea33c-c32d-491b-93c7-83d92155015c",
+			"target": "assignmentNode-f98292bd-43a0-4f84-81c7-2a3946d2f764",
+			"labelBgPadding": [
+				8,
+				4
+			],
+			"labelBgBorderRadius": 4,
+			"label": "otherwise",
+			"labelBgStyle": {
+				"fill": "#009688",
+				"color": "#ffffff",
+				"fillOpacity": 0.7
+			},
+			"labelShowBg": true,
+			"sourceHandle": "source_whenNode-5afea33c-c32d-491b-93c7-83d92155015c_otherwise"
+		},
+		{
+			"id": "assignmentNode-f98292bd-43a0-4f84-81c7-2a3946d2f764-logNode-5e2db052-0493-4ef4-ad0e-c617e6e533c5",
+			"type": "default",
+			"source": "assignmentNode-f98292bd-43a0-4f84-81c7-2a3946d2f764",
+			"target": "logNode-5e2db052-0493-4ef4-ad0e-c617e6e533c5",
+			"label": "",
+			"labelBgPadding": [
+				8,
+				4
+			],
+			"labelBgBorderRadius": 4,
+			"labelBgStyle": {
+				"fill": "#009688",
+				"color": "#ffffff",
+				"fillOpacity": 0.7
+			},
+			"sourceHandle": "source_assignmentNode-f98292bd-43a0-4f84-81c7-2a3946d2f764",
+			"targetHandle": "target_logNode-5e2db052-0493-4ef4-ad0e-c617e6e533c5"
+		},
+		{
+			"id": "whenNode-a2fdf59e-7fb5-4ae5-930d-c3573e6fdbb6-assignmentNode-aeeadbc4-a2fb-4e9a-aed8-5e524907be63",
+			"type": "default",
+			"source": "whenNode-a2fdf59e-7fb5-4ae5-930d-c3573e6fdbb6",
+			"target": "assignmentNode-aeeadbc4-a2fb-4e9a-aed8-5e524907be63",
+			"labelBgPadding": [
+				8,
+				4
+			],
+			"labelBgBorderRadius": 4,
+			"label": "otherwise",
+			"labelBgStyle": {
+				"fill": "#009688",
+				"color": "#ffffff",
+				"fillOpacity": 0.7
+			},
+			"labelShowBg": true,
+			"sourceHandle": "source_whenNode-a2fdf59e-7fb5-4ae5-930d-c3573e6fdbb6_otherwise"
+		},
+		{
+			"id": "whenNode-93703fec-3451-425b-a144-b5078c809e09-assignmentNode-ac30703d-5459-4222-8aff-9fc8492474bb",
+			"type": "default",
+			"source": "whenNode-93703fec-3451-425b-a144-b5078c809e09",
+			"target": "assignmentNode-ac30703d-5459-4222-8aff-9fc8492474bb",
+			"labelBgPadding": [
+				8,
+				4
+			],
+			"labelBgBorderRadius": 4,
+			"label": "otherwise",
+			"labelBgStyle": {
+				"fill": "#009688",
+				"color": "#ffffff",
+				"fillOpacity": 0.7
+			},
+			"labelShowBg": true,
+			"sourceHandle": "source_whenNode-93703fec-3451-425b-a144-b5078c809e09_otherwise"
+		},
+		{
+			"id": "assignmentNode-ac30703d-5459-4222-8aff-9fc8492474bb-callNode-9d9b1551-8448-4d04-b29a-1eacffcd2945",
+			"type": "default",
+			"source": "assignmentNode-ac30703d-5459-4222-8aff-9fc8492474bb",
+			"target": "callNode-9d9b1551-8448-4d04-b29a-1eacffcd2945",
+			"label": "",
+			"labelBgPadding": [
+				8,
+				4
+			],
+			"labelBgBorderRadius": 4,
+			"labelBgStyle": {
+				"fill": "#009688",
+				"color": "#ffffff",
+				"fillOpacity": 0.7
+			},
+			"sourceHandle": "source_assignmentNode-ac30703d-5459-4222-8aff-9fc8492474bb",
+			"targetHandle": "target_callNode-9d9b1551-8448-4d04-b29a-1eacffcd2945"
 		}
 	],
 	"viewport": {
-		"x": -521.5104703774596,
-		"y": -11.060875909311449,
-		"zoom": 0.5
+		"x": -3749.2645933064705,
+		"y": 80.19920269913837,
+		"zoom": 0.6875953138128191
 	}
 }
