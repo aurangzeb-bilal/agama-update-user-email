@@ -531,7 +531,7 @@
 					"assignments": [
 						{
 							"variableTypeCheck": true,
-							"assignmentExpression": "",
+							"assignmentExpression": "\"\"",
 							"assignedVariableName": "userView.errorMessage"
 						}
 					],
@@ -548,7 +548,7 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": false
+			"selected": true
 		},
 		{
 			"id": "repeatNode-eb33ea61-0414-4808-87b8-4166f181eb6f",
@@ -1459,7 +1459,7 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": true
+			"selected": false
 		},
 		{
 			"id": "callNode-9d9b1551-8448-4d04-b29a-1eacffcd2945",
@@ -3253,8 +3253,8 @@
 		}
 	],
 	"viewport": {
-		"x": -4597.1135595341675,
-		"y": -133.7342742874025,
-		"zoom": 0.653345717270461
+		"x": -1072.5104703774596,
+		"y": 107.93912409068855,
+		"zoom": 0.5
 	}
 }
