@@ -23,6 +23,7 @@ import java.util.regex.Pattern;
 
 import org.gluu.agama.smtp.*;
 import org.gluu.agama.user.EmailUpdate;
+import org.gluu.agama.xerobee.XerobeeClient;
 
 public class JansEmailUpdate extends EmailUpdate {
 
@@ -140,7 +141,7 @@ public class JansEmailUpdate extends EmailUpdate {
     }
 
     // Checks the current password, then the new address.
-    public Map<String, Object> verifyChangeRequest(String inum, String password, String newEmail) {
+    public Map<String, Object> verifyChangeRequest(String inum, String password, String newEmail, Map<String, String> config) {
         Map<String, Object> result = new HashMap<>();
         result.put("ok", false);
         result.put("fatal", false);
@@ -198,6 +199,11 @@ public class JansEmailUpdate extends EmailUpdate {
                 return result;
             }
 
+            if (!emailAccepted(config, mail, uid)) {
+                result.put("errorMessage", "This email address is not accepted");
+                return result;
+            }
+
             result.put("ok", true);
             result.put("errorMessage", "");
             result.put("email", mail);
@@ -209,6 +215,27 @@ public class JansEmailUpdate extends EmailUpdate {
         }
 
         return result;
+    }
+
+    // Screens the address with Xerobee. Skipped when Xerobee is not configured.
+    private boolean emailAccepted(Map<String, String> config, String mail, String uid) {
+        if (config == null || config.get("XEROBEE_URL") == null) {
+            return true;
+        }
+
+        Map<String, Object> verdict = XerobeeClient.check(config, mail, null, "change_email");
+        if (verdict.get("error") != null) {
+            LogUtils.log("Email update: Xerobee check failed for user %: %", uid, verdict.get("error"));
+        }
+        if (Boolean.TRUE.equals(verdict.get("wouldBlock"))) {
+            LogUtils.log("Email update: Xerobee would block the address for user %", uid);
+        }
+
+        boolean allowed = Boolean.TRUE.equals(verdict.get("allowed"));
+        if (!allowed) {
+            LogUtils.log("Email update: address refused for user % (%)", uid, verdict.get("emailReason"));
+        }
+        return allowed;
     }
 
     public Map<String, Object> issueEmailOtp(String inum, String email, String lang) {

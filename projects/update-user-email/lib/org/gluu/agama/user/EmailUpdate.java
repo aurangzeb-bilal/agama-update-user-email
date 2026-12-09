@@ -9,7 +9,7 @@ public abstract class EmailUpdate {
 
     public abstract Map<String, String> getUserEntityByUsername(String username);
 
-    public abstract Map<String, Object> verifyChangeRequest(String inum, String password, String newEmail);
+    public abstract Map<String, Object> verifyChangeRequest(String inum, String password, String newEmail, Map<String, String> config);
 
     public abstract Map<String, Object> issueEmailOtp(String inum, String email, String lang);
 
