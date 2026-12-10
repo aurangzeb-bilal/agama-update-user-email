@@ -1445,7 +1445,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": "\"VerificationCodeNotSent\"",
+					"returnVariable": "VerificationCodeNotSent",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -1453,7 +1453,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": true
 		},
 		{
 			"id": "assignmentNode-e9afd895-9689-4168-85b4-bb7c8994585e",
@@ -2405,7 +2406,7 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": true
+			"selected": false
 		},
 		{
 			"id": "logNode-8136c74b-25fe-4e71-b685-ed460d31635d",
@@ -4032,8 +4033,8 @@
 		}
 	],
 	"viewport": {
-		"x": -3624.8289947509766,
-		"y": -83.04167175292969,
+		"x": -3049.8289947509766,
+		"y": -110.04167175292969,
 		"zoom": 0.5
 	}
 }
