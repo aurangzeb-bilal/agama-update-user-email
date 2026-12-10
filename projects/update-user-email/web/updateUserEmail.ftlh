@@ -40,10 +40,6 @@
 			<label class="form-label">Email: <span class="required">*</span></label>
 			<input type="email" id="mail" name="mail" value="${email!}" required="" placeholder="Enter your email" class="form-control">
 		  </div>
-		  <div class="form-group">
-			<label class="form-label">Current password: <span class="required">*</span></label>
-			<input type="password" id="password" name="password" required="" autocomplete="current-password" placeholder="Enter your current password" class="form-control">
-		  </div>
 		  <div class="buttons">
 			<button type="submit" class="btn btn-primary">Update</button>
 			<button type="reset" id="cancel" name="cancel" value="cancel" class="btn btn-primary">Reset</button>

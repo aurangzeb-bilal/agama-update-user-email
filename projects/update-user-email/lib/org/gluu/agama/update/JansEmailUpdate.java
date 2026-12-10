@@ -140,8 +140,8 @@ public class JansEmailUpdate extends EmailUpdate {
         return result;
     }
 
-    // Checks the current password, then the new address.
-    public Map<String, Object> verifyChangeRequest(String inum, String password, String newEmail, Map<String, String> config) {
+    // Checks the current password. Failures are counted per user.
+    public Map<String, Object> verifyPassword(String inum, String password) {
         Map<String, Object> result = new HashMap<>();
         result.put("ok", false);
         result.put("fatal", false);
@@ -181,6 +181,33 @@ public class JansEmailUpdate extends EmailUpdate {
             }
             clearCounter(KEY_PW_FAIL, inum);
 
+            result.put("ok", true);
+            result.put("errorMessage", "");
+        } catch (Exception e) {
+            LogUtils.log("Email update: password check failed: %", e.getMessage());
+            result.put("ok", false);
+            result.put("fatal", true);
+            result.put("errorMessage", UNAVAILABLE);
+        }
+
+        return result;
+    }
+
+    // Checks the new address. The flow calls this only after verifyPassword passed.
+    public Map<String, Object> verifyNewEmail(String inum, String newEmail, Map<String, String> config) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("ok", false);
+        result.put("fatal", false);
+        result.put("errorMessage", UNAVAILABLE);
+
+        try {
+            User user = getUser(INUM_ATTR, inum);
+            if (user == null) {
+                result.put("fatal", true);
+                return result;
+            }
+            String uid = user.getUserId();
+
             String mail = newEmail == null ? "" : newEmail.trim().toLowerCase();
             String emailRegex = '''^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}$''';
             if (mail.isEmpty() || mail.length() > MAX_EMAIL_LENGTH || !Pattern.compile(emailRegex).matcher(mail).matches()) {
@@ -208,7 +235,7 @@ public class JansEmailUpdate extends EmailUpdate {
             result.put("errorMessage", "");
             result.put("email", mail);
         } catch (Exception e) {
-            LogUtils.log("Email update: request check failed: %", e.getMessage());
+            LogUtils.log("Email update: new email check failed: %", e.getMessage());
             result.put("ok", false);
             result.put("fatal", true);
             result.put("errorMessage", UNAVAILABLE);
