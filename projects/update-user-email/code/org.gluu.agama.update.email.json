@@ -814,7 +814,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": "\"ExceededTheNumberOfAttemptsAllowed\"",
+					"returnVariable": "ExceededTheNumberOfAttemptsAllowed",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -822,7 +822,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "logNode-5000b880-fce4-45ba-a978-fedec87985af",
@@ -1223,7 +1224,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": "\"ExceededTheNumberOfAttemptsAllowed\"",
+					"returnVariable": "ExceededTheNumberOfAttemptsAllowed",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -1231,7 +1232,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "logNode-0de2ab6e-feb9-41f4-88f2-ce79d2fa7d4d",
@@ -1804,7 +1806,7 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": true
+			"selected": false
 		},
 		{
 			"id": "logNode-fbf00152-778a-440d-94da-009dfacfb1e0",
@@ -1844,8 +1846,8 @@
 			"id": "assignmentNode-18aecbb4-9c51-4093-bdd6-57fb721aeb12",
 			"type": "assignmentNode",
 			"position": {
-				"x": 8280,
-				"y": 590
+				"x": 9000,
+				"y": 594
 			},
 			"data": {
 				"id": "assignmentNode-18aecbb4-9c51-4093-bdd6-57fb721aeb12",
@@ -1864,7 +1866,7 @@
 						},
 						{
 							"variableTypeCheck": true,
-							"assignmentExpression": "A new OTP code has been send to you on your Email.",
+							"assignmentExpression": "\"A new OTP code has been send to you on your Email.\"",
 							"assignedVariableName": "uiFeedback.errorMessage"
 						}
 					],
@@ -1880,7 +1882,9 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false,
+			"dragging": false
 		},
 		{
 			"id": "logNode-51aa830b-0d3b-4b2b-8707-c9a1857afaee",
@@ -2043,8 +2047,8 @@
 			"id": "whenNode-2b3a201f-8171-4d7a-8421-edf9922a97da",
 			"type": "whenNode",
 			"position": {
-				"x": 8280,
-				"y": 660
+				"x": 8264,
+				"y": 430
 			},
 			"data": {
 				"id": "whenNode-2b3a201f-8171-4d7a-8421-edf9922a97da",
@@ -2078,7 +2082,9 @@
 			"measured": {
 				"width": 110,
 				"height": 60
-			}
+			},
+			"selected": false,
+			"dragging": false
 		},
 		{
 			"id": "logNode-398e45d1-1758-491a-a9e6-472421137066",
@@ -2318,7 +2324,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": "\"UserUpdateFailed\"",
+					"returnVariable": "UserUpdateFailed",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -2326,7 +2332,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "logNode-f829cb5c-f60a-40ce-bf8f-5d22c062d203",
@@ -2456,7 +2463,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": "\"ExceededTheNumberOfAttemptsAllowed\"",
+					"returnVariable": "ExceededTheNumberOfAttemptsAllowed",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -2464,7 +2471,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "logNode-5969bcd9-821f-498f-8197-373736b00712",
@@ -2523,7 +2531,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": "\"ExceededTheNumberOfAttemptsAllowed\"",
+					"returnVariable": "ExceededTheNumberOfAttemptsAllowed",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -2531,7 +2539,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "logNode-6d1e2016-3720-49ae-9134-477855fc9b07",
@@ -2590,7 +2599,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": "\"ExceededTheNumberOfAttemptsAllowed\"",
+					"returnVariable": "ExceededTheNumberOfAttemptsAllowed",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -2598,7 +2607,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "logNode-a4a4eb92-80d9-4395-91cc-2605e5493a19",
@@ -2657,7 +2667,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": "\"ExceededTheNumberOfAttemptsAllowed\"",
+					"returnVariable": "ExceededTheNumberOfAttemptsAllowed",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -2665,7 +2675,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": true
 		}
 	],
 	"edges": [
@@ -4020,8 +4031,8 @@
 		}
 	],
 	"viewport": {
-		"x": -3357.8289947509766,
-		"y": 17.958328247070312,
+		"x": -5.8289947509765625,
+		"y": 130.9583282470703,
 		"zoom": 0.5
 	}
 }
