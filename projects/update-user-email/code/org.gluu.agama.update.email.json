@@ -926,7 +926,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": "\"ExceededTheNumberOfAttemptsAllowed\"",
+					"returnVariable": "ExceededTheNumberOfAttemptsAllowed",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -934,7 +934,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "whenNode-ac6d98da-5e55-45d7-92c8-73c2192db062",
@@ -1036,7 +1037,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": "\"ExceededTheNumberOfAttemptsAllowed\"",
+					"returnVariable": "ExceededTheNumberOfAttemptsAllowed",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -1044,7 +1045,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": true
 		},
 		{
 			"id": "logNode-ad9e926b-5f63-4c37-a96a-840fde0c1867",
@@ -1441,7 +1443,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": "\"ExceededTheNumberOfAttemptsAllowed\"",
+					"returnVariable": "ExceededTheNumberOfAttemptsAllowed",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -1449,7 +1451,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "whenNode-d412c535-b55e-48d7-a064-ca54feb5b4d7",
@@ -2115,7 +2118,7 @@
 					"assignments": [
 						{
 							"variableTypeCheck": true,
-							"assignmentExpression": "A new code could not be sent. Use the last code you received.",
+							"assignmentExpression": "\"A new code could not be sent. Use the last code you received.\"",
 							"assignedVariableName": "uiFeedback.errorMessage"
 						}
 					],
@@ -2131,7 +2134,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "logNode-930f2196-098c-4940-ae93-7fadec675602",
@@ -2191,7 +2195,7 @@
 						},
 						{
 							"variableTypeCheck": true,
-							"assignmentExpression": "A new OTP code has been send to you on your Email.",
+							"assignmentExpression": "\"A new OTP code has been send to you on your Email.\"",
 							"assignedVariableName": "uiFeedback.errorMessage"
 						}
 					],
@@ -2207,7 +2211,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "logNode-f5efb125-e289-404d-8498-c8d6e1762565",
@@ -2588,7 +2593,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "logNode-5d57fb8b-7d91-467b-a1ee-99bc4b29688b",
@@ -2628,8 +2634,8 @@
 			"id": "finishNode-33173241-9c42-4b8d-a312-2fab8100ec60",
 			"type": "finishNode",
 			"position": {
-				"x": 6780,
-				"y": -10
+				"x": 7332,
+				"y": -32
 			},
 			"data": {
 				"id": "finishNode-33173241-9c42-4b8d-a312-2fab8100ec60",
@@ -2647,7 +2653,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": "\"UserUpdateFailed\"",
+					"returnVariable": "UserUpdateFailed",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -2655,7 +2661,9 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false,
+			"dragging": false
 		},
 		{
 			"id": "logNode-f998f2a2-8ee4-4442-8933-393d589bbbf0",
@@ -2710,7 +2718,7 @@
 					"assignments": [
 						{
 							"variableTypeCheck": true,
-							"assignmentExpression": "OTP doesn't match",
+							"assignmentExpression": "\"OTP doesn't match\"",
 							"assignedVariableName": "uiFeedback.errorMessage"
 						}
 					],
@@ -2726,7 +2734,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "logNode-8ec7d352-8319-4d26-8900-48fd1f1704b4",
@@ -2785,7 +2794,7 @@
 					"hasComment": false,
 					"comment": "",
 					"flowfilename": "",
-					"returnVariable": "\"ExceededTheNumberOfAttemptsAllowed\"",
+					"returnVariable": "ExceededTheNumberOfAttemptsAllowed",
 					"finishMode": "withFailure",
 					"nodeIcon": "material-symbols:line-end-square-rounded"
 				}
@@ -2793,7 +2802,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		}
 	],
 	"edges": [
@@ -4205,8 +4215,8 @@
 		}
 	],
 	"viewport": {
-		"x": -1476.4180203779506,
-		"y": 141.3397343683784,
-		"zoom": 0.5
+		"x": -98.11465671226188,
+		"y": 226.47822922642854,
+		"zoom": 0.5545177567394741
 	}
 }
