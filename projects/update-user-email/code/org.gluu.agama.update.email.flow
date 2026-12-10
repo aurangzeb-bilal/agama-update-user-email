@@ -14,8 +14,8 @@ Repeat 2 times max
      tokenPage.errorMessage = owner.errorMessage
 When owner.valid is false
      Log "@warn Email update ended without a valid access token"
-     it_bfxre = {success:false, error: ""ExceededTheNumberOfAttemptsAllowed""}
-     Finish it_bfxre
+     it_rzdyg = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+     Finish it_rzdyg
 Log "@info Email update started for user %" owner.inum
 inum = owner.inum
 userName = owner.uid
@@ -31,12 +31,12 @@ Repeat 3 times max
      passwordPage.errorMessage = passwordCheck.errorMessage
      When passwordCheck.fatal is true
           Log "@warn Email update stopped at the password step for user %" inum
-          it_hkwge = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
-          Finish it_hkwge
+          it_azqoo = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+          Finish it_azqoo
 When passwordCheck.ok is false
      Log "@warn Password attempts used up for user %" inum
-     it_tfoqv = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
-     Finish it_tfoqv
+     it_rkuxr = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+     Finish it_rkuxr
 Log "@info Password confirmed for user %" inum
 emailPage = Call emailUpdateService getUserEntityByUsername userName
 Repeat 3 times max
@@ -49,20 +49,20 @@ Repeat 3 times max
      emailPage.errorMessage = emailCheck.errorMessage
      When emailCheck.fatal is true
           Log "@warn Email update stopped at the email step for user %" inum
-          it_eqeqf = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
-          Finish it_eqeqf
+          it_diffs = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+          Finish it_diffs
 When emailCheck.ok is false
      Log "@warn Email attempts used up for user %" inum
-     it_dqsah = {success:false, error: ""ExceededTheNumberOfAttemptsAllowed""}
-     Finish it_dqsah
+     it_jvlff = {success:false, error: ""ExceededTheNumberOfAttemptsAllowed""}
+     Finish it_jvlff
 Log "@info New email accepted for user %" inum
 email = emailCheck.email
 //  Send OTP to the new email
 otp = Call emailUpdateService issueEmailOtp inum email lang
 When otp.sent is false
      Log "@warn Verification code could not be sent for user %" inum
-     it_xwxed = {success:false, error: ""VerificationCodeNotSent""}
-     Finish it_xwxed
+     it_pidyr = {success:false, error: ""VerificationCodeNotSent""}
+     Finish it_pidyr
 otpCode = otp.code
 uiFeedback = {}
 uiFeedback.email = email
@@ -92,15 +92,15 @@ Repeat 5 times max
                     sentNew = Call emailUpdateService sendEmailUpdateSuccess email lang
                     sentOld = Call emailUpdateService notifyOldAddress change.oldEmail lang
                     acknowledgementInput = RRF "acknowledgementEmail.ftlh" 
-                    it_cbhbs = {success:true, data: { userId: userName, email: email}}
-                    Finish it_cbhbs
+                    it_uymuf = {success:true, data: { userId: userName, email: email}}
+                    Finish it_uymuf
                Otherwise
                     Log "@error Email update could not be saved for user %" inum
-                    it_uwrgo = {success:false, error: "UserUpdateFailed"}
-                    Finish it_uwrgo
+                    it_dogov = {success:false, error: "UserUpdateFailed"}
+                    Finish it_dogov
           Otherwise
                Log "@info Wrong code entered by user %" inum
                uiFeedback.errorMessage = "OTP doesn't match"
 Log "@warn Code attempts used up for user %" inum
-it_oropr = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
-Finish it_oropr
+it_fwevx = {success:false, error: "ExceededTheNumberOfAttemptsAllowed"}
+Finish it_fwevx
