@@ -41,8 +41,8 @@ public class JansEmailUpdate extends EmailUpdate {
     private static final int MAX_EMAIL_LENGTH = 254;
 
     // Limits are per user and kept in the Janssen cache.
-    private static final int MAX_PASSWORD_FAILURES = 5;
-    private static final int PASSWORD_WINDOW_SECONDS = 86400;
+    private static final int MAX_PASSWORD_FAILURES = 6;
+    private static final int PASSWORD_WINDOW_SECONDS = 1800;
     private static final int MAX_OTP_EMAILS = 5;
     private static final int OTP_WINDOW_SECONDS = 3600;
     private static final String KEY_PW_FAIL = "emailupd_pwfail_";
