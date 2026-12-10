@@ -1454,7 +1454,7 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": true
+			"selected": false
 		},
 		{
 			"id": "assignmentNode-e9afd895-9689-4168-85b4-bb7c8994585e",
@@ -1842,50 +1842,6 @@
 				"width": 170,
 				"height": 123
 			}
-		},
-		{
-			"id": "assignmentNode-18aecbb4-9c51-4093-bdd6-57fb721aeb12",
-			"type": "assignmentNode",
-			"position": {
-				"x": 9000,
-				"y": 594
-			},
-			"data": {
-				"id": "assignmentNode-18aecbb4-9c51-4093-bdd6-57fb721aeb12",
-				"type": "assignmentNode",
-				"position": {
-					"x": 8280,
-					"y": 590
-				},
-				"previousNodeId": "logNode-fbf00152-778a-440d-94da-009dfacfb1e0",
-				"agamaData": {
-					"assignments": [
-						{
-							"variableTypeCheck": false,
-							"assignmentExpression": "resent.code",
-							"assignedVariableName": "otpCode"
-						},
-						{
-							"variableTypeCheck": true,
-							"assignmentExpression": "\"A new OTP code has been send to you on your Email.\"",
-							"assignedVariableName": "uiFeedback.errorMessage"
-						}
-					],
-					"nodeIcon": "material-symbols:equal",
-					"nodeColor": "",
-					"titleColor": "",
-					"descColor": "",
-					"displayName": "ASSIGNMENT",
-					"hasComment": false,
-					"comment": ""
-				}
-			},
-			"measured": {
-				"width": 170,
-				"height": 123
-			},
-			"selected": false,
-			"dragging": false
 		},
 		{
 			"id": "logNode-51aa830b-0d3b-4b2b-8707-c9a1857afaee",
@@ -3595,25 +3551,6 @@
 			"sourceHandle": "source_whenNode-8b077ab9-11fe-4834-80da-579530c3ba47_otherwise"
 		},
 		{
-			"id": "logNode-fbf00152-778a-440d-94da-009dfacfb1e0-assignmentNode-18aecbb4-9c51-4093-bdd6-57fb721aeb12",
-			"type": "default",
-			"source": "logNode-fbf00152-778a-440d-94da-009dfacfb1e0",
-			"target": "assignmentNode-18aecbb4-9c51-4093-bdd6-57fb721aeb12",
-			"labelBgPadding": [
-				8,
-				4
-			],
-			"labelBgBorderRadius": 4,
-			"label": "",
-			"labelBgStyle": {
-				"fill": "#009688",
-				"color": "#ffffff",
-				"fillOpacity": 0.7
-			},
-			"labelShowBg": true,
-			"sourceHandle": ""
-		},
-		{
 			"id": "whenNode-10123f08-216b-4ceb-84c2-cd05d632939d-logNode-51aa830b-0d3b-4b2b-8707-c9a1857afaee",
 			"type": "default",
 			"source": "whenNode-10123f08-216b-4ceb-84c2-cd05d632939d",
@@ -4033,8 +3970,8 @@
 		}
 	],
 	"viewport": {
-		"x": -3049.8289947509766,
-		"y": -110.04167175292969,
-		"zoom": 0.5
+		"x": -5979.973101887281,
+		"y": -236.03204369498428,
+		"zoom": 0.7951024136773197
 	}
 }
