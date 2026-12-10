@@ -478,7 +478,7 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": true,
+			"selected": false,
 			"dragging": false
 		},
 		{
@@ -1562,7 +1562,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": true
 		},
 		{
 			"id": "logNode-158f0fb2-fb76-4a82-b04e-c6cda7534437",
@@ -4215,8 +4216,8 @@
 		}
 	],
 	"viewport": {
-		"x": -98.11465671226188,
-		"y": 226.47822922642854,
+		"x": -837.1146567122616,
+		"y": 231.47822922642854,
 		"zoom": 0.5545177567394741
 	}
 }
