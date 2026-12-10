@@ -108,7 +108,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "repeatNode-5010802e-4c0f-4b2e-b7b5-157b0aefbe58",
@@ -255,7 +256,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": false
 		},
 		{
 			"id": "whenNode-a05f0c49-dd9b-4845-9853-432dd71b4935",
@@ -1785,7 +1787,7 @@
 					"assignments": [
 						{
 							"variableTypeCheck": true,
-							"assignmentExpression": "A new code could not be sent. Use the last code you received.",
+							"assignmentExpression": "\"A new code could not be sent. Use the last code you received.\"",
 							"assignedVariableName": "uiFeedback.errorMessage"
 						}
 					],
@@ -1801,7 +1803,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": true
 		},
 		{
 			"id": "logNode-fbf00152-778a-440d-94da-009dfacfb1e0",
@@ -4017,8 +4020,8 @@
 		}
 	],
 	"viewport": {
-		"x": -1797.8289947509766,
-		"y": 76.95832824707031,
+		"x": -3357.8289947509766,
+		"y": 17.958328247070312,
 		"zoom": 0.5
 	}
 }
