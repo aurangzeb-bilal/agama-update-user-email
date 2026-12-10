@@ -2388,7 +2388,7 @@
 					"assignments": [
 						{
 							"variableTypeCheck": true,
-							"assignmentExpression": "OTP doesn't match",
+							"assignmentExpression": "\"OTP doesn't match\"",
 							"assignedVariableName": "uiFeedback.errorMessage"
 						}
 					],
@@ -2404,7 +2404,8 @@
 			"measured": {
 				"width": 170,
 				"height": 123
-			}
+			},
+			"selected": true
 		},
 		{
 			"id": "logNode-8136c74b-25fe-4e71-b685-ed460d31635d",
@@ -2676,7 +2677,7 @@
 				"width": 170,
 				"height": 123
 			},
-			"selected": true
+			"selected": false
 		}
 	],
 	"edges": [
@@ -4031,8 +4032,8 @@
 		}
 	],
 	"viewport": {
-		"x": -5.8289947509765625,
-		"y": 130.9583282470703,
+		"x": -3624.8289947509766,
+		"y": -83.04167175292969,
 		"zoom": 0.5
 	}
 }
